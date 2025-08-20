@@ -107,7 +107,7 @@ class Storage(object):
 
     def save(self):
         """Saves the storage content to disk"""
-        serialized = json.dumps(self._data)
+        serialized = json.dumps(self._data, indent=4)
         try:
             with os.fdopen(os.open(self.storagepath,
                                    os.O_WRONLY | os.O_CREAT, 0o600), 'w') as fh:
